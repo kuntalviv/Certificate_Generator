@@ -1,0 +1,587 @@
+/* =========================================================
+GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    color: #30251d;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffaf2 0%,
+            #f8efe2 100%
+        );
+
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+
+/* =========================================================
+HEADER
+========================================================= */
+
+.site-header {
+    padding: 28px 24px 36px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2b1b12,
+            #5a2917
+        );
+
+    color: white;
+
+    border-bottom: 4px solid #d78642;
+}
+
+.header-inner {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+}
+
+
+/* IMAGE + TITLE */
+
+.header-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* SWAMIJI IMAGE */
+
+.header-swami {
+    width: 100px;
+    height: 120px;
+
+    min-width: 100px;
+    max-width: 100px;
+
+    min-height: 120px;
+    max-height: 120px;
+
+    object-fit: cover;
+    object-position: top center;
+
+    flex: 0 0 100px;
+
+    border-radius: 10px;
+    border: 2px solid rgba(239, 180, 125, 0.65);
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.22);
+}
+
+
+/* TITLE */
+
+.header-title {
+    text-align: left;
+}
+
+.header-kicker {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #efb47d;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.header-title h1 {
+    margin: 0;
+
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+}
+
+.header-title h1 span {
+    color: #efb47d;
+}
+
+
+/* HEADER MOBILE */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 20px 16px 28px;
+    }
+
+    .header-hero {
+        gap: 16px;
+    }
+
+    .header-swami {
+        width: 70px;
+        height: 90px;
+
+        min-width: 70px;
+        max-width: 70px;
+
+        min-height: 90px;
+        max-height: 90px;
+
+        flex-basis: 70px;
+    }
+
+    .header-title h1 {
+        font-size: 28px;
+    }
+
+    .header-kicker {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+}
+
+
+/* =========================================================
+PAGE SHELL
+========================================================= */
+
+.page-shell {
+    width: min(1100px, calc(100% - 32px));
+
+    margin: 45px auto;
+}
+
+.main-content {
+    padding: 36px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid #ead9c7;
+    border-radius: 24px;
+
+    box-shadow:
+        0 18px 55px
+        rgba(73, 45, 26, 0.09);
+}
+
+
+/* =========================================================
+SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    max-width: 760px;
+
+    margin: 0 auto 35px;
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 0 0 12px;
+
+    font-size: clamp(29px, 4vw, 40px);
+}
+
+.section-heading p {
+    margin: 0;
+
+    color: #75665a;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+BUTTONS
+========================================================= */
+
+.primary-btn,
+.selfie-btn {
+    border: 0;
+    border-radius: 10px;
+
+    padding: 11px 18px;
+
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+
+    transition:
+        transform 0.18s ease,
+        background 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.primary-btn {
+    background: #bd4e1e;
+    color: white;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: #963b16;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+SELFIE / CERTIFICATE
+========================================================= */
+
+.selfie-taker {
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: 35px;
+
+    border: 1px solid #e1cfbd;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf3,
+            #f8eadb
+        );
+
+    text-align: center;
+}
+
+.certificate-intro {
+    max-width: 570px;
+
+    margin: 0 auto 30px;
+}
+
+.certificate-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #c15828;
+    color: white;
+
+    font-size: 22px;
+}
+
+.certificate-intro h3 {
+    margin: 0 0 10px;
+
+    font-size: 27px;
+}
+
+.certificate-intro p {
+    margin: 0;
+
+    color: #77675b;
+
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+NAME FIELD
+========================================================= */
+
+.name-field {
+    max-width: 480px;
+
+    margin: 0 auto 20px;
+
+    text-align: left;
+}
+
+.name-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    color: #5d4939;
+}
+
+#user_name {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid #d5c0ae;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+
+    transition:
+        border 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#user_name:focus {
+    border-color: #c45b29;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(196, 91, 41, 0.12);
+}
+
+.selfie-btn {
+    display: block;
+
+    margin: 15px auto;
+}
+
+
+/* =========================================================
+CAMERA
+========================================================= */
+
+#selfie_taker video {
+    display: block;
+
+    width: min(100%, 600px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+
+    margin: 25px auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    transform: scaleX(-1);
+
+    background: #111;
+
+    border: 6px solid white;
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+CERTIFICATE PREVIEW
+========================================================= */
+
+#selfie_taker canvas {
+    display: block;
+
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+
+    margin: 30px auto;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(57, 36, 21, 0.16);
+}
+
+
+/* =========================================================
+CERTIFICATE ACTION BUTTONS
+========================================================= */
+
+.capture-btn,
+.download-btn,
+.share-cert-btn {
+    display: block;
+
+    margin: 15px auto;
+    padding: 11px 22px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #bd4e1e;
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+PARTICIPATION MESSAGE
+========================================================= */
+
+.participation-message {
+    max-width: 650px;
+
+    margin: 30px auto 10px;
+    padding: 24px 28px;
+
+    text-align: center;
+
+    background: #fff8ef;
+
+    border: 1px solid #ead4bd;
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(80, 48, 25, 0.07);
+}
+
+.participation-icon {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c35422;
+    font-size: 22px;
+}
+
+.thank-you {
+    margin: 0 0 10px;
+
+    color: #a7431c;
+
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.invitation {
+    margin: 0;
+
+    color: #5d4a3d;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.invitation strong {
+    color: #8f3c1c;
+}
+
+.invitation-closing {
+    margin: 12px 0 0;
+
+    color: #806653;
+
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+/* =========================================================
+SITE FOOTER
+========================================================= */
+
+.site-footer {
+    padding: 35px 20px 45px;
+
+    text-align: center;
+
+    color: #826c5a;
+}
+
+.site-footer p {
+    margin: 0 0 7px;
+}
+
+.site-footer span {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+PRIVACY NOTE
+========================================================= */
+
+.privacy-note {
+    max-width: 600px;
+    margin: 18px auto;
+
+    padding: 12px 16px;
+
+    background: #f8f4ee;
+    border-radius: 10px;
+
+    color: #6f6258;
+
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-shell {
+        width: min(100% - 18px, 1100px);
+
+        margin: 18px auto;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+
+        border-radius: 16px;
+    }
+
+    .selfie-taker {
+        padding: 25px 16px;
+    }
+}
