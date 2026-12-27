@@ -63,7 +63,7 @@ const event_configs = {
             "Join me in celebrating Swami Vivekananda's inspiring message to Indians!",
 
         participation_url:
-            window.location.href,
+            'https://kuntalviv.github.io/speech_reader/',
 
         completion_message: `
             <span class="participation-icon">✦</span>
