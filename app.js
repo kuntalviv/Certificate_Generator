@@ -1,4 +1,46 @@
 // ======================================================
+// APPLY EVENT CONFIGURATION
+// ======================================================
+
+document.title =
+  config.event_name + " | " + config.activity_name;
+
+
+document.getElementById("header_event_name").textContent =
+  config.event_name;
+
+document.getElementById("header_title").textContent =
+  config.header_title;
+
+document.getElementById("header_subtitle").textContent =
+  config.header_subtitle;
+
+
+const header_left_image =
+  document.getElementById("header_left_image");
+
+header_left_image.src = config.header_left_image.src;
+header_left_image.alt = config.header_left_image.alt;
+
+
+const header_right_image =
+  document.getElementById("header_right_image");
+
+header_right_image.src = config.header_right_image.src;
+header_right_image.alt = config.header_right_image.alt;
+
+
+document.getElementById("section_heading").textContent =
+  config.section_heading;
+
+document.getElementById("event_description").textContent =
+  config.description;
+
+document.getElementById("footer_event_name").textContent =
+  config.event_name;
+
+
+// ======================================================
 // ELEMENTS
 // ======================================================
 
@@ -20,6 +62,7 @@ let capture_btn = null;
 let retake_btn = null;
 let download_btn = null;
 let share_cert_btn = null;
+let participation_message = null;
 let canvas = null;
 
 
@@ -28,11 +71,13 @@ let canvas = null;
 // ======================================================
 
 const reset_selfie = () => {
+
   selfie_btn.innerText = "Click a Selfie";
 
   // STOP CAMERA HARDWARE
 
   if (media_stream) {
+
     media_stream.getTracks().forEach(track => {
       track.stop();
     });
@@ -40,13 +85,16 @@ const reset_selfie = () => {
     media_stream = null;
   }
 
+
   // REMOVE VIDEO
 
   if (video_ele) {
+
     video_ele.srcObject = null;
     video_ele.remove();
     video_ele = null;
   }
+
 
   // REMOVE TEMPORARY BUTTONS
 
@@ -70,12 +118,22 @@ const reset_selfie = () => {
     share_cert_btn = null;
   }
 
+
+  // REMOVE PARTICIPATION MESSAGE
+
+  if (participation_message) {
+    participation_message.remove();
+    participation_message = null;
+  }
+
+
   // REMOVE CANVAS
 
   if (canvas) {
     canvas.remove();
     canvas = null;
   }
+
 
   selfie_btn.style.display = "inline-block";
   selfie_btn.disabled = false;
@@ -111,13 +169,17 @@ selfie_btn.addEventListener("click", async () => {
   // ==================================================
 
   try {
+
     media_stream =
       await navigator.mediaDevices.getUserMedia({
+
         video: {
           facingMode: "user",
+
           width: {
             ideal: 400
           },
+
           height: {
             ideal: 600
           }
@@ -129,6 +191,7 @@ selfie_btn.addEventListener("click", async () => {
     selfie_section_states.camera = "RUNNING";
 
   } catch (error) {
+
     alert("Camera Access is required.");
 
     selfie_section_states.camera = "IDLE";
@@ -156,12 +219,14 @@ selfie_btn.addEventListener("click", async () => {
   selfie_section.appendChild(video_ele);
 
   video_ele.addEventListener("loadedmetadata", () => {
+
     video_ele.focus();
 
     video_ele.scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
+
   });
 
 
@@ -190,20 +255,29 @@ selfie_btn.addEventListener("click", async () => {
 
     capture_btn.disabled = true;
 
+
+    // ==================================================
+    // LOAD CERTIFICATE TEMPLATE
+    // ==================================================
+
     const certificate_template = new Image();
 
-    certificate_template.src = "./campaign.jpg";
+    certificate_template.src =
+      config.certificate_template;
 
     try {
+
       await certificate_template.decode();
 
     } catch (error) {
+
       console.error(
         "Certificate template could not be loaded.",
         error
       );
 
       capture_btn.disabled = false;
+
       return;
     }
 
@@ -244,11 +318,13 @@ selfie_btn.addEventListener("click", async () => {
     const vHeight = video_ele.videoHeight;
 
     if (!vWidth || !vHeight) {
+
       console.error(
         "Camera video dimensions are not available."
       );
 
       capture_btn.disabled = false;
+
       return;
     }
 
@@ -257,14 +333,14 @@ selfie_btn.addEventListener("click", async () => {
     // CERTIFICATE PHOTO SLOT
     // ==================================================
 
-    const photoX = 55;
-    const photoY = 395;
+    const photoX = config.photo_coordinates.x;
 
-    const scaleX = 0.8;
-    const scaleY = 0.75;
+    const photoY = config.photo_coordinates.y;
 
-    const photoWidth = 200 * 2 * scaleX;
-    const photoHeight = 265 * 2 * scaleY;
+    const photoWidth = config.photo_coordinates.width;
+
+    const photoHeight = config.photo_coordinates.height;
+
 
     let sx;
     let sy;
@@ -312,12 +388,17 @@ selfie_btn.addEventListener("click", async () => {
     // DRAW ROUNDED SELFIE
     // ==================================================
 
-    const cornerRadius = 30;
-    const borderWidth = 8;
+    const cornerRadius =
+      config.photo_style.corner_radius;
+
+    const borderWidth =
+      config.photo_style.border_width;
+
 
     // Save current canvas state.
 
     ctx.save();
+
 
     // Create rounded rectangle clipping path.
 
@@ -333,9 +414,11 @@ selfie_btn.addEventListener("click", async () => {
 
     ctx.clip();
 
+
     // Draw selfie inside rounded rectangle.
 
     ctx.drawImage(
+
       video_ele,
 
       // Source
@@ -349,7 +432,9 @@ selfie_btn.addEventListener("click", async () => {
       photoY,
       photoWidth,
       photoHeight
+
     );
+
 
     // Remove clipping region.
 
@@ -373,7 +458,9 @@ selfie_btn.addEventListener("click", async () => {
     );
 
     ctx.lineWidth = borderWidth;
-    ctx.strokeStyle = "#d4af37";
+
+    ctx.strokeStyle =
+      config.photo_style.border_color;
 
     ctx.stroke();
 
@@ -387,15 +474,18 @@ selfie_btn.addEventListener("click", async () => {
     const user_name =
       document.getElementById("user_name").value;
 
-    ctx.font = "bold 40px Georgia";
-    ctx.fillStyle = "black";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+    ctx.font = config.name_style.font;
+
+    ctx.fillStyle = config.name_style.color;
+
+    ctx.textAlign = config.name_style.align;
+
+    ctx.textBaseline = config.name_style.baseline;
 
     ctx.fillText(
       user_name,
-      950,
-      650
+      config.name_coordinates.x,
+      config.name_coordinates.y
     );
 
 
@@ -411,6 +501,7 @@ selfie_btn.addEventListener("click", async () => {
     // ==================================================
 
     if (media_stream) {
+
       media_stream
         .getTracks()
         .forEach(track => {
@@ -426,6 +517,7 @@ selfie_btn.addEventListener("click", async () => {
     // ==================================================
 
     if (video_ele) {
+
       video_ele.srcObject = null;
 
       video_ele.remove();
@@ -439,7 +531,9 @@ selfie_btn.addEventListener("click", async () => {
     // ==================================================
 
     if (capture_btn) {
+
       capture_btn.remove();
+
       capture_btn = null;
     }
 
@@ -464,7 +558,9 @@ selfie_btn.addEventListener("click", async () => {
       canvas.toBlob((blob) => {
 
         if (!blob) {
+
           alert("Could not generate certificate.");
+
           return;
         }
 
@@ -475,21 +571,26 @@ selfie_btn.addEventListener("click", async () => {
         link.href = blob_url;
 
         link.download =
-          "Universal_Brotherhood_Certificate.png";
+          config.certificate_filename;
 
         document.body.appendChild(link);
 
         link.click();
+
         link.remove();
+
 
         // Don't revoke immediately — Safari/iPhone
         // may still be processing the download.
 
         setTimeout(() => {
+
           URL.revokeObjectURL(blob_url);
+
         }, 1000);
 
       }, "image/png");
+
     };
 
 
@@ -504,7 +605,9 @@ selfie_btn.addEventListener("click", async () => {
     download_btn.classList.add("download-btn");
 
     download_btn.addEventListener("click", () => {
+
       download_certificate();
+
     });
 
     selfie_section.appendChild(download_btn);
@@ -524,9 +627,16 @@ selfie_btn.addEventListener("click", async () => {
 
       canvas.toBlob(async (blob) => {
 
+        if (!blob) {
+
+          alert("Could not generate certificate.");
+
+          return;
+        }
+
         const file = new File(
           [blob],
-          "Vivekananda_Certificate.png",
+          config.certificate_filename,
           {
             type: "image/png"
           }
@@ -541,18 +651,17 @@ selfie_btn.addEventListener("click", async () => {
 
           try {
 
-            const participation_url =
-              "https://universalbrotherhood.online";
-
             await navigator.share({
-              title: "Universal Brotherhood Day",
+
+              title: config.event_name,
 
               text:
-                "I participated in the Universal Brotherhood Day campaign organized by Ramakrishna Math, Hyderabad. " +
-                "Join me in celebrating Swami Vivekananda's message of universal brotherhood!\n\n" +
-                "Participate here: " + participation_url,
+                config.share_message +
+                "\n\nParticipate here: " +
+                config.participation_url,
 
               files: [file]
+
             });
 
           } catch (error) {
@@ -571,6 +680,7 @@ selfie_btn.addEventListener("click", async () => {
         }
 
       }, "image/png");
+
     });
 
     selfie_section.appendChild(share_cert_btn);
@@ -580,42 +690,15 @@ selfie_btn.addEventListener("click", async () => {
     // PARTICIPATION MESSAGE
     // ==================================================
 
-    const participation_message =
+    participation_message =
       document.createElement("div");
 
     participation_message.classList.add(
       "participation-message"
     );
 
-    participation_message.innerHTML = `
-      <span class="participation-icon">✦</span>
-
-      <p class="thank-you">
-        Thank you for participating!
-      </p>
-
-      <p class="invitation">
-        You are cordially invited to
-        <strong>
-          <a
-            class="math-location"
-            href="https://maps.google.com/maps?ll=17.411668,78.481537&z=12&t=m&hl=en&gl=US&mapclient=embed&cid=14866785817335693255"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ramakrishna Math, Hyderabad (Location)
-          </a>
-        </strong>
-
-        for a youth convention on
-        <strong>September 11, 2026 (10:00 AM)</strong>,
-        along with your friends and family members.
-      </p>
-
-      <p class="invitation-closing">
-        We look forward to welcoming you. 🙏
-      </p>
-    `;
+    participation_message.innerHTML =
+      config.completion_message;
 
     selfie_section.appendChild(participation_message);
 

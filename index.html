@@ -8,7 +8,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Swami Vivekananda's Chicago Address</title>
+    <title>Certificate Generator</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,32 +19,48 @@
          PAGE HEADER
     =================================================== -->
 
-<header class="site-header">
-    <div class="header-inner">
+    <header class="site-header">
 
-        <div class="header-hero">
+        <div class="header-inner">
 
-            <img
-                src="./swamiji_chicago_header.jpg"
-                alt="Swami Vivekananda"
-                class="header-swami"
-            >
+            <div class="header-hero">
 
-            <div class="header-title">
-                <span class="header-kicker">
-                    Universal Brotherhood Day
-                </span>
+                <img
+                    id="header_left_image"
+                    class="header-swami"
+                    alt=""
+                >
 
-                <h1>
-                    Swami Vivekananda's
-                    <span>Chicago Address</span>
-                </h1>
+                <div class="header-title">
+
+                    <span
+                        class="header-kicker"
+                        id="header_event_name"
+                    ></span>
+
+                    <h1>
+                        <span
+                            id="header_title"
+                            style="display: inline; font: inherit; color: inherit;"
+                        ></span>
+
+                        <span id="header_subtitle"></span>
+                    </h1>
+
+                </div>
+
+                <img
+                    id="header_right_image"
+                    class="header-swami"
+                    alt=""
+                >
+
             </div>
 
         </div>
 
-    </div>
-</header>
+    </header>
+
 
     <!-- ==================================================
          MAIN
@@ -54,7 +70,6 @@
 
         <section class="main-content">
 
-
             <!-- ==================================================
                  SELFIE / CERTIFICATE
             =================================================== -->
@@ -63,13 +78,9 @@
 
                 <div class="section-heading">
 
-                    <h2>Celebrate the Message</h2>
+                    <h2 id="section_heading"></h2>
 
-                    <p>
-                        Add your name, take a selfie and create your
-                        commemorative Universal Brotherhood Day
-                        certificate.
-                    </p>
+                    <p id="event_description"></p>
 
                 </div>
 
@@ -95,12 +106,15 @@
                         </p>
 
                     </div>
-                    
+
+
                     <p class="privacy-note">
-    🔒 Your privacy matters. Your name and photo are used only in your
-    browser to generate the certificate. They are not uploaded, stored,
-    or sent to any server.
-</p>
+                        🔒 Your privacy matters. Your name and photo
+                        are used only in your browser to generate
+                        the certificate. They are not uploaded,
+                        stored, or sent to any server.
+                    </p>
+
 
                     <div class="name-field">
 
@@ -131,35 +145,49 @@
 
             </section>
 
-
         </section>
 
     </main>
 
 
-    <footer class="site-footer">
-                <img src="math_logo.svg" style="width: 20vw; max-width: 200px; height: auto;" alt="Ramakrishna Math Logo" />
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
 
+    <footer class="site-footer">
+
+        <img
+            src="math_logo.svg"
+            style="width: 20vw; max-width: 200px; height: auto;"
+            alt="Ramakrishna Math Logo"
+        >
 
         <p>
             In celebration of
-            <strong>Universal Brotherhood Day</strong>
+            <strong id="footer_event_name"></strong>
         </p>
 
-    <a
-        href="https://www.rkmath.org"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="organizer-link"
-    >
-        Ramakrishna Math, Hyderabad ↗
-    </a>
+        <a
+            href="https://www.rkmath.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="organizer-link"
+        >
+            Ramakrishna Math, Hyderabad ↗
+        </a>
 
     </footer>
 
+
+    <!-- ==================================================
+         SCRIPTS
+    =================================================== -->
+
+    <script src="config.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script src="./supabase.js"></script>
+    <script src="./supabase.js"></script>
 
     <script src="app.js"></script>
 
